@@ -46,3 +46,29 @@ All lab traffic between the host and VMs goes through the host-only network with
 ## Connectivity check
 
 Verified: host <-> all three VMs, target-win -> pulseops-srv / target-linux, pulseops-srv -> target-linux / target-win (ICMP).
+
+## Names
+
+Static name resolution through the `hosts` file (`/etc/hosts` on pulseops-srv, `C:\Windows\System32\drivers\etc\hosts` on the Windows host).
+
+| Name | IP | Host |
+|------|----|------|
+| `pulseops.lab` | 192.168.56.10 | pulseops-srv (Nginx / PulseOps API) |
+| `zabbix.lab` | 192.168.56.10 | pulseops-srv (Zabbix web, planned) |
+| `target-linux.lab` | 192.168.56.11 | target-linux |
+| `target-win.lab` | 192.168.56.12 | target-win |
+
+Check: `getent hosts pulseops.lab` and `ping pulseops.lab`. The lookup order is set by `hosts: files dns` in `/etc/nsswitch.conf`, so `/etc/hosts` is consulted before DNS. On Ubuntu, `dig` and `nslookup` query the local resolver (`127.0.0.53`), which also serves these entries.
+
+## Імена
+
+Статичне розв'язання імен через файл `hosts` (`/etc/hosts` на pulseops-srv, `C:\Windows\System32\drivers\etc\hosts` на Windows-хості).
+
+| Ім'я | IP | Хост |
+|------|----|------|
+| `pulseops.lab` | 192.168.56.10 | pulseops-srv (Nginx / PulseOps API) |
+| `zabbix.lab` | 192.168.56.10 | pulseops-srv (Zabbix web, заплановано) |
+| `target-linux.lab` | 192.168.56.11 | target-linux |
+| `target-win.lab` | 192.168.56.12 | target-win |
+
+Перевірка: `getent hosts pulseops.lab` і `ping pulseops.lab`. Порядок пошуку задає `hosts: files dns` у `/etc/nsswitch.conf`, тому `/etc/hosts` перевіряється раніше за DNS. В Ubuntu `dig` і `nslookup` звертаються до локального резолвера (`127.0.0.53`), який також віддає ці записи.

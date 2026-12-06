@@ -37,6 +37,7 @@ deployed automatically through a CI/CD pipeline.
 
 ### Tech stack
 | Area | Tools |
+|------|-------|
 | Application | Python, REST API, PostgreSQL, Nginx |
 | Containers | Docker, Docker Compose |
 | Monitoring | Prometheus, Alertmanager, Grafana, Loki, Zabbix |
@@ -77,6 +78,7 @@ Prometheus, за серверами стежить Zabbix, дашборди бу
 
 ### Стек
 | Напрям | Інструменти |
+|--------|-------------|
 | Застосунок | Python, REST API, PostgreSQL, Nginx |
 | Контейнери | Docker, Docker Compose |
 | Моніторинг | Prometheus, Alertmanager, Grafana, Loki, Zabbix |
@@ -112,4 +114,3 @@ flowchart LR
     P --> T[Telegram alerts]
     Z --> T
 ```
-h
